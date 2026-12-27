@@ -29,7 +29,6 @@ const base = import.meta.env.BASE_URL;
       <dt>First listed</dt><dd>{book.first_seen}</dd>
     </dl>
 
-
     <p><a class="read" href={book.url} target="_blank" rel="noopener">Read on {book.source} →</a></p>
     {book.download_url && (
       <p><a href={book.download_url} target="_blank" rel="noopener">Direct download</a></p>
