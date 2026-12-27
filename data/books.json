@@ -92656,6 +92656,39 @@
   "active": true
  },
  {
+  "source": "standardebooks",
+  "source_id": "outdoor-pastimes-of-an-american-hunter",
+  "title": "Outdoor Pastimes of an American Hunter",
+  "author": "Theodore Roosevelt",
+  "url": "https://standardebooks.org/ebooks/theodore-roosevelt/outdoor-pastimes-of-an-american-hunter",
+  "download_url": null,
+  "formats": [
+   "epub",
+   "html"
+  ],
+  "cover_url": null,
+  "description": "US President Theodore Roosevelt reminisces about his hunting expeditions throughout the Rocky Mountains and the Midwest in search of bears, coyotes, wapiti and other big game.",
+  "subjects": [
+   "Hunting--United States",
+   "Hunting--West (U.S.)",
+   "Memoir"
+  ],
+  "language": "en",
+  "pages": null,
+  "published_year": null,
+  "score": 3,
+  "tier": "keep",
+  "tags": [
+   "hunting-fishing"
+  ],
+  "matched_keywords": [],
+  "first_seen": "2026-12-27",
+  "last_seen": "2026-12-27",
+  "uid": "standardebooks:outdoor-pastimes-of-an-american-hunter",
+  "slug": "outdoor-pastimes-of-an-american-hunter-theodore-roosevelt",
+  "active": true
+ },
+ {
   "source": "archiveorg",
   "source_id": "vladimir-arsenyev-dersu-uzala-flph-1955",
   "title": "Dersu Uzala",
