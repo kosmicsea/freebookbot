@@ -55,7 +55,7 @@ def register(name: str):
 
 
 def load_all() -> None:
-    from . import gutenberg, archive_org, openlibrary, standardebooks, smashwords  # noqa: F401
+    from . import gutenberg, archive_org, openlibrary, standardebooks, smashwords, rss  # noqa: F401
 
 
 def fetch_all(client: Client, enabled: dict[str, bool]) -> Iterable[Book]:
