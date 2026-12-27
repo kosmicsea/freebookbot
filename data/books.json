@@ -46349,6 +46349,38 @@
  },
  {
   "source": "archiveorg",
+  "source_id": "perkins59582876",
+  "title": "The improved art of farriery and complet farmer's guide : containing the history of the horse and of the veterinary science ... a treatise on racers and hunters, to which is added one on dogs of every description ...",
+  "author": "Rosser, W.H",
+  "url": "https://archive.org/details/perkins59582876",
+  "download_url": "https://archive.org/download/perkins59582876",
+  "formats": [],
+  "cover_url": "https://archive.org/services/img/perkins59582876",
+  "description": "1 Explore this and other items from our digitised collections on the University of Southampton Digital Library.",
+  "subjects": [
+   "Horses",
+   "Veterinary medicine",
+   "Animals",
+   "Blacksmithing"
+  ],
+  "language": "en",
+  "pages": 647,
+  "published_year": 1843,
+  "score": 6,
+  "tier": "feature",
+  "tags": [
+   "crafts",
+   "growing"
+  ],
+  "matched_keywords": [],
+  "first_seen": "2026-12-27",
+  "last_seen": "2026-12-27",
+  "uid": "archiveorg:perkins59582876",
+  "slug": "the-improved-art-of-farriery-and-complet-farmer-s-guide-containing-the-history-o",
+  "active": true
+ },
+ {
+  "source": "archiveorg",
   "source_id": "arizona-mountain-men",
   "title": "Arizona Mountain Men",
   "author": "Arizona Development Board",
@@ -69206,6 +69238,73 @@
   "last_seen": "2026-12-27",
   "uid": "archiveorg:what-to-do-about-trees",
   "slug": "what-to-do-about-trees-risa-bear-doyu-shonin",
+  "active": true
+ },
+ {
+  "source": "archiveorg",
+  "source_id": "reviewofimportan00rmcr",
+  "title": "A review of the importance of native renewable resources harvesting and its relation to the Norman Wells oil field and pipeline development Resources Management Consultants (Alberta) Ltd.",
+  "author": "RMC Resources Management Consultants (Alberta) Ltd.",
+  "url": "https://archive.org/details/reviewofimportan00rmcr",
+  "download_url": "https://archive.org/download/reviewofimportan00rmcr",
+  "formats": [],
+  "cover_url": "https://archive.org/services/img/reviewofimportan00rmcr",
+  "description": "15p. : 28 cm Examines the economic effect the proposed Norman Wells project will have on subsistence activities of natives",
+  "subjects": [
+   "Subsistence Hunting",
+   "Norman Wells Project",
+   "District of Mackenzie, NW",
+   "Oil Exploitation",
+   "Petroleum Exploitation",
+   "Living Off The Land",
+   "Mackenzie Delta",
+   "Wilderness Survival",
+   "Subsistence Living",
+   "Subsistence Fishing"
+  ],
+  "language": "en",
+  "pages": 38,
+  "published_year": 1980,
+  "score": 4,
+  "tier": "keep",
+  "tags": [
+   "hunting-fishing",
+   "skills"
+  ],
+  "matched_keywords": [],
+  "first_seen": "2026-12-27",
+  "last_seen": "2026-12-27",
+  "uid": "archiveorg:reviewofimportan00rmcr",
+  "slug": "a-review-of-the-importance-of-native-renewable-resources-harvesting-and-its-rela",
+  "active": true
+ },
+ {
+  "source": "archiveorg",
+  "source_id": "watersofteningtr00bootrich",
+  "title": "Water softening and treatment, condensing plant, feed pumps and heaters for steam users and manufacturers ..",
+  "author": "Booth, William Henry, 1853?-1921",
+  "url": "https://archive.org/details/watersofteningtr00bootrich",
+  "download_url": "https://archive.org/download/watersofteningtr00bootrich",
+  "formats": [],
+  "cover_url": "https://archive.org/services/img/watersofteningtr00bootrich",
+  "description": "308 p",
+  "subjects": [
+   "Water -- Softening",
+   "Feed-water purification"
+  ],
+  "language": "en",
+  "pages": 412,
+  "published_year": 1906,
+  "score": 4,
+  "tier": "keep",
+  "tags": [
+   "water"
+  ],
+  "matched_keywords": [],
+  "first_seen": "2026-12-27",
+  "last_seen": "2026-12-27",
+  "uid": "archiveorg:watersofteningtr00bootrich",
+  "slug": "water-softening-and-treatment-condensing-plant-feed-pumps-and-heaters-for-steam",
   "active": true
  },
  {
