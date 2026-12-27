@@ -5,7 +5,7 @@ import logging
 import sys
 from datetime import date
 
-from config import SOURCES_ENABLED
+from config import SOURCES_ENABLED, MIN_SCORE_RSS
 from classify import score_book
 from models import Book, norm_title
 from store import init_db, connect, upsert, export_json
@@ -74,7 +74,12 @@ def main() -> int:
 
             score_book(book)
 
-            if book.tier == "drop":
+            # Deal-blog items get a lower bar: they are short posts, not books.
+            if book.source.startswith("rss:"):
+                if book.score < MIN_SCORE_RSS:
+                    counts["drop"] += 1
+                    continue
+            elif book.tier == "drop":
                 counts["drop"] += 1
                 continue
 
