@@ -103,6 +103,10 @@ def score_book(book: Book) -> Book:
     book.matched_keywords = sorted(hits, key=lambda k: -hits[k])[:12]
     book.tags = sorted({TAG_MAP[k] for k in hits if k in TAG_MAP})
 
+    # Deal-blog items (RSS sources) are time-limited; mark them.
+    if book.source.startswith("rss:"):
+        book.tags = sorted(set(book.tags) | {"deal"})
+
     if total >= MIN_SCORE_FEATURE:
         book.tier = "feature"
     elif total >= MIN_SCORE_KEEP:
