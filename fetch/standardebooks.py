@@ -1,51 +1,68 @@
-"""fetch/standardebooks.py — Standard Ebooks catalog."""
+"""fetch/standardebooks.py — Standard Ebooks, via the public Atom feed."""
 from __future__ import annotations
 import logging
+import re
+import xml.etree.ElementTree as ET
 
 from models import Book
 from . import Client, register
 
 log = logging.getLogger("freebookbot.fetch.standardebooks")
 
-CATALOG_URL = (
-    "https://raw.githubusercontent.com/standardebooks/"
-    "standardebooks.org/main/www/catalog.json"
-)
+FEED = "https://standardebooks.org/feeds/atom/new-releases"
+NS = {"atom": "http://www.w3.org/2005/Atom",
+      "dc": "http://purl.org/dc/elements/1.1/"}
 
+def _t(el) -> str:
+    if el is None:
+        return ""
+    return re.sub(r"\s+", " ", (el.text or "")).strip()
 
-def _to_book(d: dict) -> Book:
-    slug = d.get("url") or d.get("slug") or ""
-    url = f"https://standardebooks.org/ebooks/{slug}" if slug else ""
-    authors = d.get("author") or []
-    if isinstance(authors, str):
-        authors = [authors]
+def _to_book(entry) -> Book | None:
+    title = _t(entry.find("atom:title", NS))
+    if not title:
+        return None
+    link = ""
+    for l in entry.findall("atom:link", NS):
+        if l.get("rel") in (None, "alternate"):
+            link = l.get("href") or ""
+            break
+    if not link:
+        link = _t(entry.find("atom:id", NS))
+    ident = _t(entry.find("atom:id", NS)) or link
+    authors = [_t(a.find("atom:name", NS))
+               for a in entry.findall("atom:author", NS)]
+    summary = _t(entry.find("atom:summary", NS)) or _t(entry.find("atom:content", NS))
+    subjects = [c.get("term", "") for c in entry.findall("atom:category", NS)]
+
     return Book(
         source="standardebooks",
-        source_id=slug or str(d.get("id", "")),
-        title=(d.get("title") or "").strip(),
-        author=", ".join(authors) or None,
-        url=url,
+        source_id=ident.rstrip("/").rsplit("/", 1)[-1][:80],
+        title=title,
+        author=", ".join(a for a in authors if a) or None,
+        url=link,
         download_url=None,
         formats=["epub", "html"],
-        cover_url=d.get("cover"),
-        description=(d.get("description") or "")[:2000],
-        subjects=list(d.get("subject") or []),
+        cover_url=None,
+        description=summary[:2000],
+        subjects=[s for s in subjects if s],
         language="en",
         pages=None,
-        published_year=(d.get("published_year")
-                        if isinstance(d.get("published_year"), int) else None),
+        published_year=None,
     )
-
 
 @register("standardebooks")
 def fetch(client: Client):
     try:
-        data = client.get_json(CATALOG_URL)
+        xml = client.get_text(FEED)
+        root = ET.fromstring(xml)
     except Exception as exc:
-        log.warning("standardebooks catalog unavailable: %s", exc)
+        log.warning("standardebooks feed unavailable: %s", exc)
         return
-    items = data if isinstance(data, list) else data.get("ebooks") or data.get("items") or []
-    log.info("standardebooks catalog returned %d items", len(items))
-    for d in items:
-        if isinstance(d, dict) and d.get("title"):
-            yield _to_book(d)
+
+    entries = root.findall("atom:entry", NS)
+    log.info("standardebooks feed returned %d entries", len(entries))
+    for e in entries:
+        book = _to_book(e)
+        if book:
+            yield book
