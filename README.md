@@ -57,7 +57,7 @@ Site:
 cd site
 npm install
 npm run dev
-npm run build
+npm run build```
 
 Credits
 Built with Lumo, Proton's AI assistant (https://proton.me/lumo), in collaboration with @kosmicsea. The pipeline, classifier, and Astro site were designed and written together in that session.
