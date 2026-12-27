@@ -79,6 +79,7 @@ SOURCES_ENABLED = {
     "openlibrary": False,
     "standardebooks": True,
     "smashwords": False,
+    "rss": True,
 }
 
 GUTENBERG_QUERIES = (
