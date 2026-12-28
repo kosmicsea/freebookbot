@@ -79,6 +79,7 @@ SOURCES_ENABLED = {
     "archiveorg": True,
     "openlibrary": False,
     "standardebooks": True,
+    "bookgorilla": True,
     "smashwords": False,
     "rss": True,
 }
