@@ -87,6 +87,12 @@ def main() -> int:
                 counts["dupe"] += 1
                 continue
 
+        # One-time cleanup: drop old RSS-sourced records now that source is off.
+        conn.execute("DELETE FROM books WHERE source LIKE 'rss:%'")
+
+        if not args.dry_run:
+            n = export_json(conn)
+            log.info("exported %d records to books.json", n)
             if args.dry_run:
                 print(f"[{book.tier:7}] {book.score:3} {book.source:14} {book.title[:60]}")
                 counts["new"] += 1
