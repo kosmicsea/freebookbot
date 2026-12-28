@@ -10,7 +10,7 @@ from . import Client, register
 log = logging.getLogger("freebookbot.fetch.unglue")
 
 FEEDS = [
-    "https://unglue.it/api/opds/all/?order_by=newest",
+    "https://unglue.it/api/opds/all//?order_by=newest",
     "https://unglue.it/api/opds/kw.Nonfiction/",
 ]
 NS = {"atom": "http://www.w3.org/2005/Atom",
@@ -25,16 +25,18 @@ def _to_book(entry) -> Book | None:
     title = _t(entry.find("atom:title", NS))
     if not title:
         return None
+    ident = _t(entry.find("atom:id", NS))
 
-    link = ""
+    url = ""
     for l in entry.findall("atom:link", NS):
         rel = l.get("rel") or ""
         href = l.get("href") or ""
-        if rel in ("", "alternate"):
-            link = href
-        elif rel == "http://opds-spec.org/acquisition" and not link:
-            link = href
-    ident = _t(entry.find("atom:id", NS)) or link
+        if "acquisition" in rel:
+            url = url or href
+        elif rel == "alternate" or rel == "":
+            url = url or href
+    if not url:
+        return None
 
     authors = [_t(a.find("atom:name", NS)) for a in entry.findall("atom:author", NS)]
     summary = _t(entry.find("atom:summary", NS)) or _t(entry.find("atom:content", NS))
@@ -42,10 +44,10 @@ def _to_book(entry) -> Book | None:
 
     return Book(
         source="unglue",
-        source_id=ident.rstrip("/").rsplit("/", 1)[-1][:80],
+        source_id=(ident or url).rstrip("/").rsplit("/", 1)[-1][:80],
         title=title,
         author=", ".join(a for a in authors if a) or None,
-        url=link,
+        url=url,
         download_url=None,
         formats=[],
         cover_url=None,
@@ -60,14 +62,12 @@ def _to_book(entry) -> Book | None:
 def fetch(client: Client):
     for feed in FEEDS:
         try:
-            xml = client.get_text(feed)
-            root = ET.fromstring(xml)
+            root = ET.fromstring(client.get_text(feed))
         except Exception as exc:
             log.warning("unglue %s failed: %s", feed, exc)
             continue
         entries = root.findall("atom:entry", NS)
-        log.info("unglue %s: %d entries", feed, len(entries))
-        for e in entries:
-            b = _to_book(e)
-            if b:
-                yield b
+        books = [b for b in (_to_book(e) for e in entries) if b]
+        log.info("unglue %s: %d entries, %d books", feed, len(entries), len(books))
+        for b in books:
+            yield b
