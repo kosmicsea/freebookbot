@@ -9,7 +9,7 @@ const featured = books.filter(b => b.tier === 'feature').slice(0, 24);
 ---
 <Layout title="Free ebooks for self-sufficiency">
   <h1>Free ebooks for self-sufficiency</h1>
-  <p class="lede">{books.length} titles · {fresh.length} added this week</p>
+  <p class="lede">{books.length} titles · <a href={`${base}books/`}>browse all</a> · {fresh.length} added this week</p>
   <p class="updated">Updated daily at 11:00 UTC</p>
 
   <section>
