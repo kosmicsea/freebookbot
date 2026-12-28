@@ -79,9 +79,11 @@ SOURCES_ENABLED = {
     "archiveorg": True,
     "openlibrary": False,
     "standardebooks": True,
-    "bookgorilla": True,
     "smashwords": False,
     "rss": False,
+    "bookgorilla": True,
+    "manybooks": True,
+    "unglue": True,
 }
 
 GUTENBERG_QUERIES = (
