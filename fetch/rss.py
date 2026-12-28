@@ -10,7 +10,6 @@ from . import Client, register
 log = logging.getLogger("freebookbot.fetch.rss")
 
 FEEDS = {
-    "knd": "https://kindlenationdaily.com/feed/",
     "pixelofink": "https://pixelofink.com/feed/",
     "ebookfriendly": "https://ebookfriendly.com/feed/",
     "theebookreader": "https://blog.the-ebook-reader.com/feed/",
