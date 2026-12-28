@@ -1,0 +1,39 @@
+---
+import { books } from '../../../lib/books';
+import Layout from '../../../layouts/Layout.astro';
+import BookCard from '../../../components/BookCard.astro';
+
+const PER_PAGE = 60;
+
+export function getStaticPaths() {
+  const total = Math.ceil(books.length / PER_PAGE);
+  return Array.from({ length: total - 1 }, (_, i) => ({
+    params: { page: String(i + 2) },
+  }));
+}
+
+const { page } = Astro.params;
+const n = Number(page);
+const total = Math.ceil(books.length / PER_PAGE);
+const items = books.slice((n - 1) * PER_PAGE, n * PER_PAGE);
+---
+<Layout title={`All books — page ${n}`}>
+  <h1>All books</h1>
+  <p class="count">{books.length} titles · page {n} of {total}</p>
+
+  <div class="grid">
+    {items.map(b => <BookCard book={b} />)}
+  </div>
+
+  <nav class="pager">
+    {Array.from({ length: total }, (_, i) => (
+      <a href={i === 0 ? '/books/' : `/books/page/${i + 1}/`}>{i + 1}</a>
+    ))}
+  </nav>
+</Layout>
+
+<style>
+  .grid { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+  .pager { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 2rem; }
+  .pager a { padding: .25rem .6rem; border: 1px solid currentColor; text-decoration: none; }
+</style>
