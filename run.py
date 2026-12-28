@@ -13,14 +13,12 @@ from fetch import Client, load_all, fetch_all
 
 log = logging.getLogger("freebookbot")
 
-
 def setup_logging(verbose: bool) -> None:
     logging.basicConfig(
         level=logging.DEBUG if verbose else logging.INFO,
         format="%(asctime)s %(levelname)-7s %(name)s: %(message)s",
         stream=sys.stdout,
     )
-
 
 def cross_source_dedupe(conn, book: Book):
     nt = norm_title(book.title)
@@ -38,7 +36,6 @@ def cross_source_dedupe(conn, book: Book):
         if a not in b and b not in a:
             return book
     return None
-
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="FreeBookBot daily run")
@@ -74,7 +71,6 @@ def main() -> int:
 
             score_book(book)
 
-            # Deal-blog items get a lower bar: they are short posts, not books.
             if book.source.startswith("rss:"):
                 if book.score < MIN_SCORE_RSS:
                     counts["drop"] += 1
@@ -87,12 +83,6 @@ def main() -> int:
                 counts["dupe"] += 1
                 continue
 
-        # One-time cleanup: drop old RSS-sourced records now that source is off.
-        conn.execute("DELETE FROM books WHERE source LIKE 'rss:%'")
-
-        if not args.dry_run:
-            n = export_json(conn)
-            log.info("exported %d records to books.json", n)
             if args.dry_run:
                 print(f"[{book.tier:7}] {book.score:3} {book.source:14} {book.title[:60]}")
                 counts["new"] += 1
@@ -100,6 +90,9 @@ def main() -> int:
 
             status, uid = upsert(conn, book)
             counts[status] += 1
+
+        # One-time cleanup: drop old RSS-sourced records now that source is off.
+        conn.execute("DELETE FROM books WHERE source LIKE 'rss:%'")
 
         if not args.dry_run:
             n = export_json(conn)
@@ -111,7 +104,6 @@ def main() -> int:
     )
     log.info("total seen this run: %d", len(seen))
     return 0
-
 
 if __name__ == "__main__":
     raise SystemExit(main())
