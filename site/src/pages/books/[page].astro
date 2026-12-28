@@ -3,6 +3,7 @@ import { books } from '../../../lib/books';
 import Layout from '../../../layouts/Layout.astro';
 import BookCard from '../../../components/BookCard.astro';
 
+const base = import.meta.env.BASE_URL;
 const PER_PAGE = 60;
 
 export function getStaticPaths() {
@@ -12,8 +13,7 @@ export function getStaticPaths() {
   }));
 }
 
-const { page } = Astro.params;
-const n = Number(page);
+const n = Number(Astro.params.page);
 const total = Math.ceil(books.length / PER_PAGE);
 const items = books.slice((n - 1) * PER_PAGE, n * PER_PAGE);
 ---
@@ -27,7 +27,7 @@ const items = books.slice((n - 1) * PER_PAGE, n * PER_PAGE);
 
   <nav class="pager">
     {Array.from({ length: total }, (_, i) => (
-      <a href={i === 0 ? '/books/' : `/books/page/${i + 1}/`}>{i + 1}</a>
+      <a href={i === 0 ? `${base}books/` : `${base}books/page/${i + 1}/`}>{i + 1}</a>
     ))}
   </nav>
 </Layout>
