@@ -21,7 +21,7 @@ const fresh = books.filter(b => isFresh(b)).slice(0, 20);
   </section>
 
   <section>
-    <h2>Added this week</h2>
+    <h2>Most recent adds</h2>
     <div class="grid">
       {fresh.map(b => <BookCard book={b} />)}
     </div>
