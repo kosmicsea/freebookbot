@@ -40,5 +40,6 @@ jobs:
           else
             git add data/
             git commit -m "data: refresh $(date -u +%F)"
+            git pull --rebase origin main
             git push
           fi
