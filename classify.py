@@ -104,7 +104,7 @@ def score_book(book: Book) -> Book:
     book.tags = sorted({TAG_MAP[k] for k in hits if k in TAG_MAP})
 
     # Deal-blog items (RSS sources) are time-limited; mark them.
-    if book.source.startswith("rss:"):
+    if book.source.startswith("rss:") or book.source == "manual":
         book.tags = sorted(set(book.tags) | {"deal"})
 
     if total >= MIN_SCORE_FEATURE:
