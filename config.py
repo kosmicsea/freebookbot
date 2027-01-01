@@ -17,7 +17,7 @@ USER_AGENT = os.environ.get(
     "FBB_USER_AGENT",
     "FreeBookBot/1.0 (+https://your-domain.example; you@example.com)",
 )
-REQUEST_TIMEOUT = 30
+REQUEST_TIMEOUT = 60
 PER_REQUEST_DELAY = 1.0
 MAX_PAGES_PER_SOURCE = 8
 
