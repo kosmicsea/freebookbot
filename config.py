@@ -84,6 +84,7 @@ SOURCES_ENABLED = {
     "bookgorilla": True,
     "manybooks": True,
     "unglue": True,
+    "manual": True,
 }
 
 GUTENBERG_QUERIES = (
