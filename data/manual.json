@@ -1,10 +1,35 @@
 [
   {
-    "title": "Grandma's Best Quick Breads: Grandma's Best Recipesk",
-    "author": "Marg Ruttan ",
-    "url": "https://www.amazon.com/Grandmas-Best-Quick-Breads-Recipes-ebook/dp/B00Q23M2BE/",
-    "description": "All of the recipes in this cookbook are ones that my family and I have been making for years. They're tried and true and all are easy to make and turn out exceptionally well every time..",
-    "tags": ["cooking", "skills"],
+    "title": "Pennsylvania Dutch Cooking",
+    "author": "Unknown",
+    "url": "https://www.amazon.com/dp/B004SQX4G4",
+    "description": "Customers really enjoy this cookbook, finding it informative with lots of great, tasty recipes that are easy to follow and look great. One customer calls it a good reference volume for historic foods and a glimpse of American food history, while another notes it brings back memories of old-fashioned preserves. Some customers appreciate that the recipes use few ingredients, while others note some ingredients are not in common usage today.",
+    "tags": [
+      "cooking",
+      "skills"
+    ],
+    "source": "manual"
+  },
+  {
+    "title": "Pennsylvania Dutch Cooking",
+    "author": "Unknown",
+    "url": "https://www.amazon.com/dp/B004SQX4G4",
+    "description": "Customers really enjoy this cookbook, finding it informative with lots of great, tasty recipes that are easy to follow and look great. One customer calls it a good reference volume for historic foods and a glimpse of American food history, while another notes it brings back memories of old-fashioned preserves. Some customers appreciate that the recipes use few ingredients, while others note some ingredients are not in common usage today.",
+    "tags": [
+      "cooking",
+      "skills"
+    ],
+    "source": "manual"
+  },
+  {
+    "title": "Ten Wild Herbs For Ten Modern Problems: Facing Today's Health Challenges With Holistic Herbal Remedies",
+    "author": "Mary Thibodeau",
+    "url": "https://www.amazon.com/dp/B016KUPTZ4",
+    "description": "Learn about powerful, medicinal herbs from the wild that can be used to treat ten of the most common diseases in modern times.",
+    "tags": [
+      "medicinal",
+      "skills"
+    ],
     "source": "manual"
   }
 ]
