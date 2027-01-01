@@ -71,7 +71,7 @@ def main() -> int:
 
             score_book(book)
 
-            if book.source.startswith("rss:"):
+            if book.source.startswith("rss:") or book.source == "manual":
                 if book.score < MIN_SCORE_RSS:
                     counts["drop"] += 1
                     continue
