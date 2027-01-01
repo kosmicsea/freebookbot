@@ -1,0 +1,32 @@
+name: pg-catalog
+
+on:
+  schedule:
+    - cron: '0 4 * * 0'      # Sundays 04:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download Gutenberg catalogue
+        run: |
+          mkdir -p data/cache
+          curl -sSL --retry 3 -o data/cache/pg_catalog.csv \
+            https://www.gutenberg.org/cache/epub/feeds/pg_catalog.csv
+
+      - name: Commit
+        run: |
+          git config user.name  "freebookbot"
+          git config user.email "freebookbot@users.noreply.github.com"
+          git add data/cache/pg_catalog.csv
+          git diff --quiet --cached || {
+            git commit -m "data: refresh gutenberg catalogue $(date -u +%F)"
+            git pull --rebase origin main
+            git push
+          }
